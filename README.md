@@ -6,6 +6,8 @@
 
 **Network Packet Sniffer & Analyzer** — Capture and analyze network traffic using raw sockets. Zero dependencies.
 
+> **Also in redx.** This tool has been ported into [redx](https://github.com/redX000/redx) — a local security toolkit with a web UI — as its **Packet Sniffer** module (with an added Windows `SIO_RCVALL` capture path).
+
 ## 🔥 Features
 
 - 📡 **Raw Socket Capture** — Direct packet capture without libpcap
