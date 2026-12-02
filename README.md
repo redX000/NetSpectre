@@ -6,7 +6,7 @@
 
 **Network Packet Sniffer & Analyzer** — Capture and analyze network traffic using raw sockets. Zero dependencies.
 
-> **Also in redx.** This tool has been ported into [redx](https://github.com/redX000/redx) — a local security toolkit with a web UI — as its **Packet Sniffer** module (with an added Windows `SIO_RCVALL` capture path).
+> **Also in redx.** This tool has been ported into **redx** (private repository, in development) — a local security toolkit with a web UI — as its **Packet Sniffer** module (with an added Windows `SIO_RCVALL` capture path).
 
 ## 🔥 Features
 
@@ -21,7 +21,7 @@
 
 ## 🚀 Usage
 
-\`\`\`bash
+```bash
 # Capture all traffic (requires root)
 sudo netspectre
 
@@ -39,11 +39,23 @@ sudo netspectre --ip 192.168.1.1
 
 # Export to JSON
 sudo netspectre -c 50 -o capture.json
-\`\`\`
+```
 
-## ⚠️ Disclaimer
+## ⚖️ Responsible use
 
-For **authorized network monitoring only**. Unauthorized packet capture may be illegal. The author is not responsible for misuse.
+This is an **independent learning project** for authorised security testing, education and defensive research.
+
+- **What it does:** it captures network traffic on an interface of the machine it runs on (needs administrator rights).
+- Use it **only** on systems, networks, domains or data that you own or have **explicit written permission** to test.
+- Unauthorised access to or interference with computer systems is a criminal offence — in the UK under the **Computer Misuse Act 1990**, and under equivalent laws elsewhere.
+- Examples in this README use local lab addresses or documentation-reserved names; replace them only with targets that are in scope for you.
+- Provided "as is", without warranty (see LICENSE). The author accepts no responsibility for misuse.
+
+## 🧪 Project status
+
+- Learning project, not a production security product; results need manual verification.
+- No automated test suite yet.
+- Independent work — not part of assessed university coursework.
 
 ## 📄 License
 

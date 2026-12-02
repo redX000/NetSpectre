@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """NetSpectre CLI"""
-import argparse, sys, json, time
+import argparse
+import sys, sys, json, time
 from .sniffer import PacketSniffer
 
 BANNER = """\033[96m
@@ -25,6 +26,11 @@ def live_callback(pkt, count):
     print(f"  {count:<5} {c}{pkt.ip_proto_name:<8}{r} {pkt.src_ip:<15} → {pkt.dst_ip:<15} {port_info}{flags}  {pkt.length}B")
 
 def main():
+    # Windows consoles using a legacy code page cannot print some symbols in the output;
+    # replace unprintable characters instead of crashing (fix 2026-12).
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     p = argparse.ArgumentParser(prog='netspectre')
     p.add_argument('-i', '--interface', help='Network interface')
     p.add_argument('-c', '--count', type=int, default=0, help='Packet count (0=unlimited)')
